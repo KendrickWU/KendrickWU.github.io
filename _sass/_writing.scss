@@ -1214,6 +1214,82 @@ img {
   }
 }
 
+@media (min-width: 821px) {
+  .writing-theme--oki .writing-post__header {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  }
+
+  .writing-theme--oki .writing-post__title {
+    font-size: clamp(52px, 6vw, 78px);
+  }
+}
+
+.writing-post .oki-route {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 2.5em 0;
+  padding: 1px;
+  background: var(--writing-line);
+}
+
+.oki-route a {
+  display: block;
+  min-width: 0;
+  padding: 13px 16px;
+  background: var(--writing-white);
+  color: var(--writing-ink);
+  font-size: 16px;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.oki-route a:hover,
+.oki-route a:focus-visible {
+  background: var(--writing-paper-deep);
+}
+
+.oki-route span,
+.oki-photo figcaption {
+  color: var(--writing-muted);
+  font: 13px/1.55 var(--writing-sans);
+}
+
+.oki-route span {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.writing-post h2[id^="oki-"] {
+  scroll-margin-top: 1em;
+}
+
+.writing-post h2[id^="oki-"]:target {
+  color: var(--writing-accent-dark);
+}
+
+.writing-post .oki-photo {
+  margin: 2em 0 2.4em;
+}
+
+.writing-post .oki-photo img {
+  width: 100%;
+  max-width: 100%;
+  max-height: none;
+  margin: 0;
+  transform: none;
+}
+
+.oki-photo figcaption {
+  margin: 0.75em 6px 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .oki-route a {
+    transition: background-color 180ms ease;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

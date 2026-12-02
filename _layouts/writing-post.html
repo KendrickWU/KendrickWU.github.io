@@ -3,7 +3,7 @@
 <head>
   {% include writing-head.html %}
 </head>
-<body>
+<body{% if page.writing_theme %} class="writing-theme--{{ page.writing_theme | slugify }}"{% endif %}>
   {% assign writing_title = page.display_title | default: page.title %}
   <div class="writing-post-shell">
     {% include writing-nav.html %}
