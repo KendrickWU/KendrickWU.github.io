@@ -1,8 +1,16 @@
 <article class="writing-related__card">
   <a href="{{ include.post.url | relative_url }}">
-    <span>
-      {{ include.post.date | date: "%Y.%m.%d" }}{% if include.post.location %} · {{ include.post.location }}{% endif %}
-    </span>
-    <h3>{{ include.post.display_title | default: include.post.title }}</h3>
+    {% if include.post.cover %}
+      <div class="writing-related__thumb">
+        <img src="{{ include.post.cover | relative_url }}" alt="" loading="lazy" decoding="async">
+      </div>
+    {% endif %}
+    <div class="writing-related__body">
+      <span class="writing-related__meta">
+        {{ include.post.date | date: "%Y.%m.%d" }}{% if include.post.writing_type_label %} · {{ include.post.writing_type_label }}{% endif %}
+      </span>
+      <h3>{{ include.post.display_title | default: include.post.title }}</h3>
+      {% if include.post.location %}<span class="writing-related__loc">{{ include.post.location }}</span>{% endif %}
+    </div>
   </a>
 </article>

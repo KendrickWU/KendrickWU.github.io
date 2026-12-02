@@ -1,4 +1,10 @@
-<figure class="oki-photo">
-  <img src="{{ '/images/writing/oki-islands/' | append: include.file | append: '.webp' | relative_url }}" alt="{{ include.alt | escape }}" loading="lazy" decoding="async" width="1440" height="1080">
-  <figcaption>{{ include.caption | escape }}</figcaption>
+<figure class="oki-photo{% if include.class %} {{ include.class }}{% endif %}" data-writing-reveal>
+  <div class="oki-photo__frame">
+    <img src="{{ '/images/writing/oki-islands/' | append: include.file | append: '.webp' | relative_url }}" alt="{{ include.alt | escape }}" loading="lazy" decoding="async"{% if include.width %} width="{{ include.width }}"{% endif %}{% if include.height %} height="{{ include.height }}"{% endif %} data-lightbox-caption="{{ include.caption | escape }}">
+    <span class="oki-photo__zoom-hint" aria-hidden="true">↗</span>
+  </div>
+  <figcaption>
+    {% if include.stamp %}<span class="oki-photo__stamp">{{ include.stamp | escape }}</span>{% endif %}
+    <span class="oki-photo__caption-text">{{ include.caption | escape }}</span>
+  </figcaption>
 </figure>

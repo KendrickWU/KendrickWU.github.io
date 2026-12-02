@@ -1,33 +1,43 @@
 - key: essay
+  en: "Essays"
   title: "随笔"
+  quote: "在日常的缝隙里，替时间留一张便签。"
   url: /writing/essays/
   icon: pen
   description: "日常、校园、记忆和一些无法归入研究问题的观察。"
   empty: "暂无随笔。"
 
 - key: story
+  en: "Stories"
   title: "故事"
+  quote: "慢下来，让人物与时间自己往前走。"
   url: /writing/stories/
   icon: book
   description: "连续叙事、人物关系和那些需要慢慢展开的长段落。"
   empty: "暂无故事。"
 
 - key: travel
+  en: "Travel"
   title: "旅行"
+  quote: "把地图上的坐标，换成自己的脚步与海风。"
   url: /writing/travel/
   icon: map
-  description: "城市散步、路线整理、电影地点和将来想抵达的地方。"
+  description: "城市散步、离岛渡轮、电影取景地和一路上的意外停顿。"
   empty: "暂无旅行文章。"
 
 - key: photography
+  en: "Photography"
   title: "摄影"
+  quote: "光线离开之前，留住现场的一点颜色。"
   url: /writing/photography/
   icon: camera
   description: "照片、光线、地点和影像背后的现场记忆。"
   empty: "暂无摄影文章。"
 
 - key: food
+  en: "Food"
   title: "美食"
+  quote: "一碗热饭，往往比攻略更先记住一座城。"
   url: /writing/food/
   icon: bowl
   description: "餐桌、街边小店、地方口味和食物带来的回忆。"

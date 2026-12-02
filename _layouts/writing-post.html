@@ -3,15 +3,27 @@
 <head>
   {% include writing-head.html %}
 </head>
-<body{% if page.writing_theme %} class="writing-theme--{{ page.writing_theme | slugify }}"{% endif %}>
+<body class="writing-page--post{% if page.writing_theme %} writing-theme--{{ page.writing_theme | slugify }}{% endif %}"{% if page.writing_theme == "oki" %} data-oki-mood="ferry"{% endif %}>
   {% assign writing_title = page.display_title | default: page.title %}
-  <div class="writing-post-shell">
-    {% include writing-nav.html %}
+  {% assign current_category = site.data.writing_categories | where: "key", page.writing_type | first %}
+  {% assign plain_chars = content | strip_html | replace: " ", "" | strip_newlines | size %}
+  {% assign read_mins = plain_chars | divided_by: 620 | plus: 1 %}
 
+  <div class="writing-progress" aria-hidden="true"><span class="writing-progress__bar" data-writing-progress></span></div>
+  {% include writing-nav.html %}
+
+  <div class="writing-post-shell">
     <main>
       <header class="writing-post__header">
-        <div>
-          <div class="writing-post__meta">{{ page.date | date: "%Y.%m.%d" }}{% if page.location %} · {{ page.location }}{% endif %}</div>
+        <div class="writing-post__title-wrap">
+          <div class="writing-post__meta">
+            {% if current_category %}
+              <a class="writing-post__badge" href="{{ current_category.url | relative_url }}">{{ current_category.title }}</a>
+            {% endif %}
+            <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
+            {% if page.location %}<span>{{ page.location }}</span>{% endif %}
+            <span>约 {{ read_mins }} 分钟阅读</span>
+          </div>
           <h1 class="writing-post__title{% if page.title_lines %} writing-post__title--stacked{% endif %}">
             {% if page.title_lines %}
               {% for title_line in page.title_lines %}<span>{{ title_line }}</span>{% endfor %}
@@ -25,7 +37,7 @@
 
       {% if page.cover %}
         <figure class="writing-post__cover">
-          <img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | default: page.display_title | default: page.title }}">
+          <img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | default: page.display_title | default: page.title }}" data-lightbox-caption="{{ page.cover_alt | default: writing_title | escape }}">
         </figure>
       {% endif %}
 
@@ -34,7 +46,10 @@
       </article>
 
       <aside class="writing-related">
-        <div class="writing-post__section-label">More writing</div>
+        <div class="writing-related__head">
+          <div class="writing-post__section-label">More Writing · 继续阅读</div>
+          <a class="writing-related__all" href="{{ '/writing/' | relative_url }}">全部写作分类 →</a>
+        </div>
         <div class="writing-related__grid">
           {% assign related_count = 0 %}
           {% if page.writing_series %}
@@ -56,10 +71,13 @@
               {% assign related_count = related_count | plus: 1 %}
             {% endif %}
           {% endfor %}
-          <article class="writing-related__card">
+          <article class="writing-related__card writing-related__card--index">
             <a href="{{ '/writing/' | relative_url }}">
-              <span>Archive</span>
-              <h3>返回写作分类</h3>
+              <div class="writing-related__body">
+                <span class="writing-related__meta">Archive</span>
+                <h3>返回写作分类</h3>
+                <span class="writing-related__loc">随笔 · 故事 · 旅行 · 摄影 · 美食</span>
+              </div>
             </a>
           </article>
         </div>
@@ -70,6 +88,34 @@
       <span>Notes, travel, and field plans.</span>
       <a href="{{ '/writing/' | relative_url }}">Writing categories</a>
     </footer>
+  </div>
+
+  {% if page.writing_theme == "oki" %}
+    <aside class="oki-telemetry" data-oki-telemetry aria-label="隐岐行程实时坐标">
+      <button type="button" class="oki-telemetry__toggle" data-oki-telemetry-top title="回到三岛航迹图">
+        <span class="oki-telemetry__dot" aria-hidden="true"></span>
+        <span class="oki-telemetry__day" data-oki-day>Day 1</span>
+        <span class="oki-telemetry__sep" aria-hidden="true">·</span>
+        <span class="oki-telemetry__time" data-oki-time>6/27 17:05</span>
+        <span class="oki-telemetry__sep" aria-hidden="true">·</span>
+        <span class="oki-telemetry__place" data-oki-place>境港 → 知夫里岛</span>
+        <span class="oki-telemetry__alt" data-oki-alt>0 → 52m</span>
+        <span class="oki-telemetry__weather" data-oki-weather>海雾 · 蓝调</span>
+      </button>
+    </aside>
+  {% endif %}
+
+  <div class="writing-lightbox" id="writing-lightbox" role="dialog" aria-modal="true" aria-label="图片放大查看" hidden>
+    <button type="button" class="writing-lightbox__close" data-lightbox-close aria-label="关闭大图">×</button>
+    <button type="button" class="writing-lightbox__nav writing-lightbox__nav--prev" data-lightbox-prev aria-label="上一张">‹</button>
+    <figure class="writing-lightbox__figure">
+      <img src="" alt="" data-lightbox-img>
+      <figcaption>
+        <span data-lightbox-text></span>
+        <span class="writing-lightbox__count" data-lightbox-count></span>
+      </figcaption>
+    </figure>
+    <button type="button" class="writing-lightbox__nav writing-lightbox__nav--next" data-lightbox-next aria-label="下一张">›</button>
   </div>
 </body>
 </html>

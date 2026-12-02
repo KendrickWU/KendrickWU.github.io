@@ -3,26 +3,36 @@
 <head>
   {% include writing-head.html %}
 </head>
-<body>
+<body class="writing-page--category">
   {% assign current_category = site.data.writing_categories | where: "key", page.writing_type | first %}
-  <div class="writing-shell">
-    {% include writing-nav.html %}
+  {% include writing-nav.html %}
 
+  <div class="writing-shell">
     <main>
       <section class="writing-hero writing-hero--category" aria-labelledby="writing-category-title">
-        <div>
-          <div class="writing-hero__kicker">Writing · {{ current_category.title | default: page.title }}</div>
+        <div class="writing-hero__lead">
+          <div class="writing-hero__kicker">Writing · {{ current_category.en | default: current_category.title | default: page.title }}</div>
           <h1 id="writing-category-title">{{ current_category.title | default: page.title }}</h1>
         </div>
         <div class="writing-hero__aside">
-          <p class="writing-hero__quote">{{ current_category.title | default: page.title }}</p>
+          <p class="writing-hero__quote">{{ current_category.quote | default: current_category.title | default: page.title }}</p>
           <p>{{ current_category.description | default: page.excerpt }}</p>
         </div>
       </section>
 
       <nav class="writing-category-tabs" aria-label="Writing categories">
+        <a class="writing-category-tabs__all" href="{{ '/writing/' | relative_url }}">全部索引</a>
         {% for category in site.data.writing_categories %}
-          <a class="{% if category.key == page.writing_type %}is-active{% endif %}" href="{{ category.url | relative_url }}"{% if category.key == page.writing_type %} aria-current="page"{% endif %}>{{ category.title }}</a>
+          {% assign tab_count = 0 %}
+          {% for p in site.posts %}
+            {% if p.writing_type == category.key %}
+              {% assign tab_count = tab_count | plus: 1 %}
+            {% endif %}
+          {% endfor %}
+          <a class="{% if category.key == page.writing_type %}is-active{% endif %}" href="{{ category.url | relative_url }}"{% if category.key == page.writing_type %} aria-current="page"{% endif %}>
+            <span>{{ category.title }}</span>
+            <small>{{ tab_count }}</small>
+          </a>
         {% endfor %}
       </nav>
 
@@ -33,40 +43,52 @@
         {% assign sorted_posts = category_posts | sort: "date" | reverse %}
       {% endif %}
 
+      {% assign post_count_mod = category_posts.size | modulo: 2 %}
+      {% assign use_lead_first = false %}
+      {% if post_count_mod == 1 and page.writing_type != "story" %}
+        {% assign use_lead_first = true %}
+      {% endif %}
+
       <section class="writing-feed writing-feed--category" aria-label="{{ current_category.title }}文章列表">
         <div class="writing-feed__header">
-          <div class="writing-section-label">{{ current_category.title | default: page.title }}</div>
+          <div class="writing-section-label">{{ current_category.en | default: current_category.title }} · {{ current_category.title | default: page.title }}</div>
           <div class="writing-feed__count">{{ category_posts.size }} 篇</div>
         </div>
 
-        {% for post in sorted_posts %}
-          <article class="writing-card writing-card--compact">
-            <a class="writing-card__cover" href="{{ post.url | relative_url }}" aria-label="阅读：{{ post.display_title | default: post.title }}">
-              {% if post.cover %}
-                <img src="{{ post.cover | relative_url }}" alt="" loading="lazy">
-              {% else %}
-                <span class="writing-card__fallback">{{ current_category.title }} · {{ post.date | date: "%Y" }}</span>
+        {% if category_posts.size > 0 %}
+          <div class="writing-journal-grid">
+            {% for post in sorted_posts %}
+              {% assign card_variant = "writing-card--journal" %}
+              {% if use_lead_first and forloop.first %}
+                {% assign card_variant = "writing-card--lead" %}
               {% endif %}
-            </a>
-            <time class="writing-card__date" datetime="{{ post.date | date_to_xmlschema }}">
-              <span>{{ post.date | date: "%b" }}</span>
-              <strong>{{ post.date | date: "%d" }}</strong>
-            </time>
-            <div class="writing-card__body">
-              <div class="writing-card__eyebrow">
-                {{ post.writing_type_label | default: current_category.title }}{% if post.writing_order %} · No. {{ post.writing_order }}{% endif %}
-              </div>
-              <h2><a href="{{ post.url | relative_url }}">{{ post.display_title | default: post.title }}</a></h2>
-              {% if post.excerpt %}<p class="writing-card__excerpt">{{ post.excerpt | strip_html }}</p>{% endif %}
-              <div class="writing-card__footer">
-                <div class="writing-card__meta">{{ post.location | default: "Hong Kong" }}</div>
-                <a class="writing-card__link" href="{{ post.url | relative_url }}">Read</a>
-              </div>
-            </div>
-          </article>
-        {% endfor %}
-
-        {% if category_posts.size == 0 %}
+              <article class="writing-card {{ card_variant }}" data-writing-reveal>
+                <a class="writing-card__cover" href="{{ post.url | relative_url }}" aria-label="阅读：{{ post.display_title | default: post.title }}">
+                  {% if post.cover %}
+                    <img src="{{ post.cover | relative_url }}" alt="" loading="lazy" decoding="async">
+                  {% else %}
+                    <span class="writing-card__fallback">
+                      <em>{{ current_category.en | default: current_category.title }}</em>
+                      <span>{% if post.writing_order %}Chapter 0{{ post.writing_order }}{% else %}{{ post.date | date: "%Y.%m" }}{% endif %}</span>
+                    </span>
+                  {% endif %}
+                </a>
+                <div class="writing-card__body">
+                  <div class="writing-card__eyebrow">
+                    <span>{{ post.writing_type_label | default: current_category.title }}{% if post.writing_order %} · No. {{ post.writing_order }}{% endif %}</span>
+                    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+                  </div>
+                  <h2><a href="{{ post.url | relative_url }}">{{ post.display_title | default: post.title }}</a></h2>
+                  {% if post.excerpt %}<p class="writing-card__excerpt">{{ post.excerpt | strip_html }}</p>{% endif %}
+                  <div class="writing-card__footer">
+                    <div class="writing-card__meta">{{ post.location | default: "Hong Kong" }}</div>
+                    <a class="writing-card__link" href="{{ post.url | relative_url }}">Read</a>
+                  </div>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
           <div class="writing-empty">
             <p>{{ current_category.empty | default: "暂无文章。" }}</p>
           </div>
@@ -75,8 +97,8 @@
     </main>
 
     <footer class="writing-footer">
-      <a href="{{ '/writing/' | relative_url }}">Writing categories</a>
-      <span>{{ current_category.title | default: page.title }}</span>
+      <a href="{{ '/writing/' | relative_url }}">← Writing categories</a>
+      <span>{{ current_category.en | default: current_category.title | default: page.title }}</span>
     </footer>
   </div>
 </body>

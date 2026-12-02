@@ -3,14 +3,14 @@
 <head>
   {% include writing-head.html %}
 </head>
-<body>
-  <div class="writing-shell">
-    {% include writing-nav.html %}
+<body class="writing-page--index">
+  {% include writing-nav.html %}
 
+  <div class="writing-shell">
     <main>
       <section class="writing-hero" aria-labelledby="writing-title">
-        <div>
-          <div class="writing-hero__kicker">Essays · Stories · Travel</div>
+        <div class="writing-hero__lead">
+          <div class="writing-hero__kicker">Essays · Stories · Travel · Field Notes</div>
           <h1 id="writing-title">Writing</h1>
         </div>
         <div class="writing-hero__aside">
@@ -20,7 +20,7 @@
       </section>
 
       <div class="writing-intro-line">
-        <strong>Categories</strong>
+        <strong>Archive Index</strong>
         <span>休对故人思故国，且将新火试新茶。诗酒趁年华。</span>
       </div>
 
@@ -33,16 +33,65 @@
             {% endif %}
           {% endfor %}
 
-          <a class="writing-category-card" href="{{ category.url | relative_url }}">
-            <span class="writing-category-card__icon">
-              {% include writing-category-icon.html icon=category.icon %}
-            </span>
-            <span class="writing-category-card__title">{{ category.title }}</span>
+          <a class="writing-category-card" href="{{ category.url | relative_url }}" data-writing-reveal>
+            <div class="writing-category-card__top">
+              <span class="writing-category-card__index">0{{ forloop.index }}</span>
+              <span class="writing-category-card__icon">
+                {% include writing-category-icon.html icon=category.icon %}
+              </span>
+            </div>
+            <div class="writing-category-card__head">
+              <span class="writing-category-card__en">{{ category.en | default: category.key }}</span>
+              <span class="writing-category-card__title">{{ category.title }}</span>
+            </div>
             <span class="writing-category-card__description">{{ category.description }}</span>
-            <span class="writing-category-card__count">{{ category_count }} 篇</span>
+            <div class="writing-category-card__bottom">
+              <span class="writing-category-card__count">{{ category_count }} 篇</span>
+              <span class="writing-category-card__arrow" aria-hidden="true">→</span>
+            </div>
           </a>
         {% endfor %}
       </section>
+
+      {% assign all_writing_posts = site.posts | where_exp: "p", "p.writing_type" | sort: "date" | reverse %}
+      {% if all_writing_posts.size > 0 %}
+        <section class="writing-latest" aria-label="近期更新">
+          <div class="writing-feed__header">
+            <div class="writing-section-label">Latest Dispatches · 近期更新</div>
+            <div class="writing-feed__count">共 {{ all_writing_posts.size }} 篇文字</div>
+          </div>
+
+          <div class="writing-latest__grid">
+            {% for post in all_writing_posts limit: 3 %}
+              {% assign post_cat = site.data.writing_categories | where: "key", post.writing_type | first %}
+              <article class="writing-card {% if forloop.first %}writing-card--lead{% else %}writing-card--journal{% endif %}" data-writing-reveal>
+                <a class="writing-card__cover" href="{{ post.url | relative_url }}" aria-label="阅读：{{ post.display_title | default: post.title }}">
+                  {% if post.cover %}
+                    <img src="{{ post.cover | relative_url }}" alt="" loading="lazy" decoding="async">
+                  {% else %}
+                    <span class="writing-card__fallback">
+                      <em>{{ post_cat.en | default: post.writing_type }}</em>
+                      <span>{{ post.date | date: "%Y.%m" }}</span>
+                    </span>
+                  {% endif %}
+                </a>
+                <div class="writing-card__body">
+                  <div class="writing-card__eyebrow">
+                    <span>{{ post.writing_type_label | default: post_cat.title }}</span>
+                    <span>{{ post.date | date: "%Y.%m.%d" }}</span>
+                  </div>
+                  <h2><a href="{{ post.url | relative_url }}">{{ post.display_title | default: post.title }}</a></h2>
+                  {% if post.excerpt %}<p class="writing-card__excerpt">{{ post.excerpt | strip_html }}</p>{% endif %}
+                  <div class="writing-card__footer">
+                    <div class="writing-card__meta">{{ post.location | default: "Hong Kong" }}</div>
+                    <a class="writing-card__link" href="{{ post.url | relative_url }}">Read</a>
+                  </div>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
     </main>
 
     <footer class="writing-footer">
