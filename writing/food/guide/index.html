@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#191e1c"><meta name="description" content="一份深港餐馆手帖，保留原表的评分和短评。"><title>食过两城 · 深港吃货指南</title><link rel="icon" href="stamp.svg"><link rel="stylesheet" href="style.css"><script defer src="book.js"></script></head>
+<body><a class="skip" href="#list">直接看餐馆</a>
+<header class="cover" id="top">
+<div class="photograph"></div><div class="shade"></div>
+<div class="page cover-inner"><nav class="mast"><a class="edition" href="../">写作 <span> / </span> 美食</a><button class="savedtop" data-saved>我的书签 <span data-savecount>0</span></button></nav>
+<div class="hero"><p class="eyebrow"><span></span> 深圳 ／ 香港</p><h1>食过两城</h1><p class="english" lang="en">Two Cities at Table</p>
+<div class="ports" aria-label="城市篇章"><button data-port="深圳"><i>I</i> 深圳 <small data-port-count="深圳"></small></button><button data-port="香港"><i>II</i> 香港 <small data-port-count="香港"></small></button></div></div>
+<div class="coverfoot"><a href="#list">翻开手帖 <span aria-hidden="true">↓</span></a><span>封面为创作场景，非店铺实拍</span></div></div>
+</header>
+<main id="list" class="page reading" tabindex="-1">
+<div class="bookhead"><div><p class="eyebrow" id="section-label">餐馆索引</p><h2 id="section-title">两城餐桌</h2></div><button class="quiet" id="random" type="button">随手翻一家</button></div>
+<section class="shelves" aria-label="菜式分类"><div class="shelfbar" id="shelfbar"></div><div class="shelfcaption"><span>配图为 AI 菜式示意，非店铺实拍。</span><button type="button" data-group="other">其他菜式 <small data-n="other"></small></button><button id="cleargroup" type="button" hidden>看全部菜式</button></div></section>
+<section class="controls" id="filters" aria-label="筛选餐馆">
+<div class="topfilters"><div class="tabs" role="group" aria-label="按城市筛选"><button data-city="全部" aria-pressed="true">全部</button><button data-city="深圳" aria-pressed="false">深圳</button><button data-city="香港" aria-pressed="false">香港</button><button data-city="书签" aria-pressed="false">书签 <span data-savecount>0</span></button></div>
+<label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" autocomplete="off" placeholder="找店名、区域、菜式" aria-label="找店名、区域、菜式"></label></div>
+<div class="finefilters">
+<label><span>区域</span><select id="zone"><option value="">全部区域</option></select></label>
+<label><span>菜式</span><select id="tags"><option value="">全部菜式</option></select></label>
+<label><span>人均</span><select id="budget"><option value="">不限</option><option value="100">100 及以下</option><option value="200">200 及以下</option><option value="300">300 及以下</option><option value="500">500 及以下</option><option value="501">500 以上</option></select></label>
+<label><span>排序</span><select id="sort"><option value="original">按原表</option><option value="score">评分从高到低</option><option value="price">人均从低到高</option></select></label>
+<label class="scorechip"><input type="checkbox" id="high"><span>仅看 4.5+</span></label>
+</div>
+</section>
+<div class="listmeta"><p id="count" aria-live="polite">正在翻页…</p><button type="button" id="reset" hidden>清除筛选</button></div>
+<div id="grid" class="grid"></div>
+<div id="empty" class="empty" hidden><p>这页还没有餐馆。</p><button class="quiet" id="emptyreset">回到全部</button></div>
+<button class="more" id="more" hidden>继续翻</button>
+<details class="scoring"><summary>这本手帖的评分</summary><ol id="rubric"></ol><p>人均与短评均按原表整理，不代表实时菜单或价格。书签只保存在当前浏览器。</p></details>
+<footer><a href="../">回到美食栏目</a><a href="#top">回封面</a></footer>
+</main>
+<dialog id="detail"><div class="d-inner"><button class="close" aria-label="关闭详情">×</button><p class="eyebrow" id="d-place"></p><h2 id="d-title"></h2><p id="d-meta"></p><p id="d-note"></p><div class="d-tools"><button type="button" class="quiet" id="d-save"></button><a class="quiet" id="maps" target="_blank" rel="noopener noreferrer">去地图找店</a></div></div></dialog>
+<noscript>这本手帖需要开启 JavaScript。</noscript></body></html>

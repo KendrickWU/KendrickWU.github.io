@@ -36,6 +36,10 @@
         {% endfor %}
       </nav>
 
+      {% if page.writing_type == "food" %}
+        {% include writing-food-guide.html %}
+      {% endif %}
+
       {% assign category_posts = site.posts | where: "writing_type", page.writing_type %}
       {% if page.writing_type == "story" %}
         {% assign sorted_posts = category_posts | sort: "writing_order" %}
