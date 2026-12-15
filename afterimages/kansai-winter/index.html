@@ -21,7 +21,7 @@
  <link rel="stylesheet" href="./night.css">
  <link rel="stylesheet" href="./asahikawa.css">
  <link rel="stylesheet" href="./bind.css">
- <link rel="stylesheet" href="./film/entry.css">
+ <link rel="stylesheet" href="./crossing/scene.css">
  <script>if(location.hash&&location.hash!=="#window")document.documentElement.classList.add("inside")</script>
  <script type="module" src="./site.js"></script>
  <link rel="canonical" href="https://kendrickwu.github.io/afterimages/kansai-winter/">
@@ -77,7 +77,6 @@
     <button id="replay" class="replay" type="button" title="重播会车 (R)" aria-label="重播会车" aria-keyshortcuts="R"><svg class="icon" aria-hidden="true"><use href="#i-again"/></svg><span>重播会车</span></button>
     <button id="back-winter" type="button" hidden>回到冬天</button>
    </div>
-   <a class="film-entry" href="./film/"><svg class="icon" aria-hidden="true"><use href="#i-film"/></svg><span>同一秒</span><small>短片 · 17 秒</small></a>
   </div>
   <button type="button" id="book" title="翻开书页" aria-label="翻开窗台上的书"><span class="incision"></span><span>翻开</span></button>
   <button type="button" id="viewfinder" aria-label="取景"><svg class="icon" aria-hidden="true"><use href="#i-frame"/></svg><span>取景</span></button>
@@ -104,6 +103,35 @@
     </div>
    </div>
   </section>
+  <button id="to-crossing" type="button" aria-controls="crossing" aria-expanded="false"><i aria-hidden="true"></i><span>从道口看</span></button>
+  <section id="crossing" class="full" aria-labelledby="cross-title" hidden>
+   <div class="cross-stage" aria-label="海边道口与车窗取景">
+    <img class="cross-print" alt="" draggable="false">
+    <video class="cross-pass" muted playsinline preload="none" aria-hidden="true" hidden></video>
+    <canvas id="cross-canvas" class="full" aria-hidden="true" hidden></canvas>
+    <div class="cross-edge full" aria-hidden="true"></div>
+    <div class="cross-gate full" aria-hidden="true"></div>
+    <button class="cross-eyeline" data-model-take type="button" aria-label="换一个角度看同一秒" hidden><span aria-hidden="true"></span></button>
+   </div>
+   <div class="cross-head">
+    <button class="cross-leave" data-back-to-window type="button"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg><span>回到窗边</span></button>
+    <span class="cross-folio">冬日手帖 <b>／</b> 同一秒</span>
+   </div>
+   <div class="cross-bottom">
+    <div class="cross-title"><small data-place-id>海侧 · 道口</small><h2 id="cross-title" tabindex="-1">道口</h2><p data-cross-note>红灯还亮着。</p></div>
+    <div class="cross-actions">
+     <button type="button" data-turn class="cross-turn rule"><span data-text>从车窗看</span><svg class="icon arrow" aria-hidden="true"><use href="#i-next"/></svg></button>
+     <div class="cross-track"><button type="button" data-cross-play class="cross-play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-text>等车经过</span></button>
+      <label class="cross-phase"><span class="cross-sr">同一班车的时刻</span><input type="range" data-phase min="0" max="8300" value="590" step="10"><span class="cross-sr" data-position-text>列车还没到</span></label>
+      <button type="button" data-rain aria-pressed="false" class="cross-listen"><svg class="icon" aria-hidden="true"><use href="#i-ear"/></svg><span data-text>听雨</span></button>
+     </div>
+     <a class="cross-film-link" href="./film/">看完整短片 <span aria-hidden="true">↗</span></a>
+    </div>
+   </div>
+   <p class="cross-credit">三维列车与分层场景，非实拍</p>
+   <span id="cross-rail-state" role="status" class="cross-sr"></span>
+  </section>
+
   <div class="blink full" aria-hidden="true"></div>
  </section>
  <div id="folio"></div>

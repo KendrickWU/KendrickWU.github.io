@@ -16,18 +16,70 @@ const initials={x:0,y:0,zoom:1,clock:0,trainSecond:-2.18,drift:0,wet:0,memory:0,
 export function mountTrain(ctx){
  const root=$('#window'),bed=$('#train-view'),finder=$('#camera'),play=$('#move-time'),bar=$('#time')
  const cover=$('#cover-copy'),book=$('#book'),swap=$('#wipe'),actions=$('#viewfinder')
+ const portal=$('#to-crossing'),cut=$('#crossing')
  const {signal}=ctx,events={signal}
  const on=(el,type,fn,opts={})=>el.addEventListener(type,fn,{...opts,signal})
  const click=(q,fn)=>button($(q),fn,signal)
  let cv=$('#carriage'),driver=null,plates=null,view=null,lastPaint=0,tick=0,last=0,notice=0
  let meshBytes=null,stall=0,printing=false
+ let ritual=null,ritualPending=null,oldFocus=null,headerPause=null
  let quality=0,driverChanging=false,moveUntil=0
  let live=false,paused=ctx.paused,stop=false,hold=false,dirty=true,pending=null
  let x=0,y=0,zoom=1,shots=0,grab=null,brushing=false,gesture=null,summer=false,flick=0
  let opened=false,clearFrame=false,wiped=null,guide=0,changed=false,inkPen=null,w=1,h=1
  const t={...initials,...ctx.journey.train}
  const head={x:0,y:0,z:1}
- const wake=()=>{dirty=true;if(!tick&&live&&!stop&&!signal.aborted)tick=requestAnimationFrame(paint)}
+ const wake=()=>{dirty=true;if(!tick&&live&&!stop&&!ritual?.isOpen()&&!signal.aborted)tick=requestAnimationFrame(paint)}
+ function crossingActive(yes){
+  last=0
+  root.classList.toggle('at-crossing',yes)
+  portal.setAttribute('aria-expanded',String(yes))
+  if(yes){
+   cancelAnimationFrame(tick);tick=0
+   headerPause=$('#pause').hidden
+   $('#pause').hidden=true
+  }else $('#pause').hidden=!!headerPause
+  bed.toggleAttribute('inert',yes)
+  cover.toggleAttribute('inert',yes||opened)
+  book.toggleAttribute('inert',yes||opened)
+  finder.toggleAttribute('inert',yes||clearFrame)
+  portal.toggleAttribute('inert',yes)
+  actions.toggleAttribute('inert',yes||opened)
+  ctx.header.toggleAttribute('inert',opened&&!yes)
+  document.body.classList.toggle('finder',opened&&!yes)
+  if(!yes)wake()
+ }
+ async function enterRitual(){
+  if(summer||brushing||wiped||printing||!portal||signal.aborted||ritual?.isOpen()||ritualPending)return
+  oldFocus=document.activeElement
+  portal.setAttribute('aria-busy','true')
+  try{
+   if(!ritual){
+    ritualPending=import('./crossing/scene.js')
+    const {ritual:create}=await ritualPending
+    if(signal.aborted)return
+    ritual=create(cut,{ctx,show:crossingActive,
+     launchFocus(el){el.focus({preventScroll:true})},
+     restoreFocus(){const el=oldFocus?.isConnected?oldFocus:portal;el?.focus({preventScroll:true})}
+    })
+   }
+   // A cut from the viewfinder retains its rail position. The open-window
+   // entrance instead leaves room to observe the incoming light and rain.
+   const hold=opened||paused||reduced.matches
+   const f=opened?(-17.51+Math.max(0,t.trainSecond)*4.06+.339*Math.max(0,t.trainSecond)**2):null
+   const shot=f==null?undefined:clamp(2.25+(f+12.831)/10.91,0,8.30)
+   await ritual.open({time:shot,play:!hold})
+  }catch(e){
+   console.error('Crossing:',e)
+   if(!signal.aborted)ctx.toast('道口还没亮。也可以从目录看完整短片。')
+  }finally{ritualPending=null;portal.removeAttribute('aria-busy')}
+ }
+ function placeGate(c){
+   if(!portal||!c)return
+   const u=mix(.588,.516,c.narrow),v=.489
+   const [x,y]=framePoint(c,u,v),X=clamp(x/c.w,.29,.80),Y=clamp(y/c.h,.365,.61)
+   portal.style.setProperty('--gate-x',X*100+'%');portal.style.setProperty('--gate-y',Y*100+'%')
+ }
  const stage=(fn)=>{
    if(live){fn();return}
    pending=fn
@@ -273,7 +325,7 @@ export function mountTrain(ctx){
  }
  function paint(ms){
   tick=0
-  if(!live||stop||signal.aborted||document.hidden||printing)return
+  if(!live||stop||ritual?.isOpen()||signal.aborted||document.hidden||printing)return
   const d=last?clamp((ms-last)/1000,0,.23):0
   if(driver.label==='gl'&&shots>1&&last&&!hold&&!paused&&!printing&&!brushing&&!wiped&&!summer){
     stall=ms-last>111?stall+1:Math.max(0,stall-1)
@@ -312,7 +364,7 @@ export function mountTrain(ctx){
      switchPaper(e);view=driver.render(t)
     }else{live=false;showRetry();return}
   }
-  if(!changed||dirty||changing)placeBook(view)
+  if(!changed||dirty||changing){placeBook(view);placeGate(view)}
   dirty=false;changed=true;shots++;lastPaint=ms
   if(shots===1)root.classList.add('loaded')
   if((!hold&&!paused&&!summer&&!brushing)||changing||wiped||software&&quality===2&&!brushing)tick=requestAnimationFrame(paint)
@@ -397,6 +449,7 @@ export function mountTrain(ctx){
   }
  }
  function keyboard(e){
+  if(ritual?.isOpen())return ritual.key(e)
   if(!live)return false
   if(opened&&(e.key.toLowerCase()==='h'||clearFrame&&['Escape','Tab'].includes(e.key))){
    cleanFrame(!clearFrame);if(!clearFrame)$('#shutter').focus({preventScroll:true});return true
@@ -413,10 +466,12 @@ export function mountTrain(ctx){
  }
  function suspend(v){
   stop=v;last=0
+  ritual?.suspend(v)
   if(stop){cancelAnimationFrame(tick);tick=0}
   else wake()
  }
  function destroy(){
+  ritual?.dispose();ritual=null
   clearTimeout(guide);cancelAnimationFrame(tick);size.disconnect()
   ctx.journey.train={clock:t.clock,trainSecond:t.trainSecond,memory:summer?1:0}
   live=false
@@ -434,6 +489,7 @@ export function mountTrain(ctx){
  click('#back-winter',()=>shift(false))
  click('#replay',()=>stage(replay));click('#replay-frame',()=>stage(replay))
  click('#book',bookClose)
+ if(portal&&cut)on(portal,'click',enterRitual)
  click('#viewfinder',()=>stage(()=>setFinder(true)))
  click('#cam-back',()=>setFinder(false))
  click('#cam-swap',()=>shift(!summer))
@@ -453,5 +509,5 @@ export function mountTrain(ctx){
   flick=performance.now()
  },{passive:false})
  start()
- return {pause(v){paused=v;syncPlay();wake()},suspend,key:keyboard,destroy}
+ return {pause(v){if(ritual?.isOpen())ritual.pause(v);else {paused=v;syncPlay();wake()}},suspend,key:keyboard,destroy}
 }
