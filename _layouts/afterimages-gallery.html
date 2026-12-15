@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171c20">
+<meta name="description" content="有些日子，写下来还不够。吴洪帆的互动日记。">
+<meta property="og:title" content="余映 · Afterimages">
+<meta property="og:image" content="{{ '/afterimages/kansai-winter/images/cover.webp' | absolute_url }}">
+<title>余映 · Afterimages | Wu Hongfan</title>
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+{% include site-icons.html %}
+<link rel="stylesheet" href="{{ '/assets/css/writing.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/afterimages.css' | relative_url }}">
+</head>
+<body class="writing-page--index afterimages">
+{% include writing-nav.html %}
+<main class="after-shell" id="main">
+  <header class="after-head">
+    <div><p class="after-kicker" lang="en">AFTERIMAGES</p><h1>余映</h1></div>
+    <div class="after-intro"><p>有些日子，写下来还不够。</p><p>这里放我的互动日记。按下快门，翻开一本书，或在天还没黑时等一盏灯亮。</p></div>
+  </header>
+  <article class="after-feature" aria-labelledby="winter-title">
+    <a href="{{ '/afterimages/kansai-winter/' | relative_url }}" class="after-entry">
+      <img class="after-image" src="{{ '/afterimages/kansai-winter/images/cover.webp' | relative_url }}" width="1536" height="864" alt="暮色映在临海的列车车窗上，窗边有一本书和一罐咖啡" fetchpriority="high">
+      <div class="after-copy">
+        <p class="after-kicker">互动手帖 · 海边列车</p>
+        <h2 id="winter-title">窗外是冬天</h2>
+        <p>特意带了本书。后来一路都在看海。</p>
+        <span class="after-open">坐到窗边</span>
+      </div>
+    </a>
+  </article>
+  <footer class="after-footer"><span>吴洪帆 · 余映</span><a href="{{ '/writing/' | relative_url }}">回到文字 · Writing</a></footer>
+</main>
+</body>
+</html>

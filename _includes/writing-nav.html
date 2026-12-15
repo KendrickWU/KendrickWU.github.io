@@ -7,7 +7,9 @@
     <nav class="writing-nav__links" aria-label="Writing navigation">
       <a href="{{ '/' | relative_url }}">Home</a>
       <a href="{{ '/blog/' | relative_url }}">Notes</a>
-      <a class="is-active" href="{{ '/writing/' | relative_url }}" aria-current="page">Writing</a>
+      {% assign on_afterimages = page.url | slice: 0, 13 %}
+      <a href="{{ '/writing/' | relative_url }}"{% unless on_afterimages == '/afterimages/' %} class="is-active"{% endunless %}{% if page.url == '/writing/' %} aria-current="page"{% endif %}>Writing</a>
+      <a href="{{ '/afterimages/' | relative_url }}"{% if on_afterimages == '/afterimages/' %} class="is-active"{% endif %}{% if page.url == '/afterimages/' %} aria-current="page"{% endif %}>Afterimages</a>
     </nav>
   </div>
 </header>
