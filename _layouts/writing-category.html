@@ -2,8 +2,9 @@
 <html lang="zh-CN">
 <head>
   {% include writing-head.html %}
+  <link rel="stylesheet" href="{{ '/assets/css/field-editions.css' | relative_url }}">
 </head>
-<body class="writing-page--category">
+<body class="writing-page--category field-edition field-category">
   {% assign current_category = site.data.writing_categories | where: "key", page.writing_type | first %}
   {% include writing-nav.html %}
 
@@ -31,7 +32,7 @@
           {% endfor %}
           <a class="{% if category.key == page.writing_type %}is-active{% endif %}" href="{{ category.url | relative_url }}"{% if category.key == page.writing_type %} aria-current="page"{% endif %}>
             <span>{{ category.title }}</span>
-            <small>{{ tab_count }}</small>
+            <small>{% if category.key == 'food' %}手帖{% else %}{{ tab_count }}{% endif %}</small>
           </a>
         {% endfor %}
       </nav>
@@ -53,6 +54,7 @@
         {% assign use_lead_first = true %}
       {% endif %}
 
+      {% unless page.writing_type == 'food' and category_posts.size == 0 %}
       <section class="writing-feed writing-feed--category" aria-label="{{ current_category.title }}文章列表">
         <div class="writing-feed__header">
           <div class="writing-section-label">{{ current_category.en | default: current_category.title }} · {{ current_category.title | default: page.title }}</div>
@@ -98,10 +100,11 @@
           </div>
         {% endif %}
       </section>
+      {% endunless %}
     </main>
 
     <footer class="writing-footer">
-      <a href="{{ '/writing/' | relative_url }}">← Writing categories</a>
+      <a href="{{ '/writing/' | relative_url }}">全部索引 · Writing</a>
       <span>{{ current_category.en | default: current_category.title | default: page.title }}</span>
     </footer>
   </div>

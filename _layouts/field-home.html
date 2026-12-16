@@ -1,0 +1,48 @@
+---
+layout: default
+---
+<main id="main" class="field-home" lang="en">
+  <article itemscope itemtype="https://schema.org/ProfilePage">
+    <meta itemprop="headline" content="{{ page.title | escape }}">
+    <div class="field-profile" itemprop="mainEntity" itemscope itemtype="https://schema.org/Person">
+      <div class="field-intro">
+        <p class="field-label">{{ site.author.employer | escape }}</p>
+        <h1 itemprop="name">{{ site.author.name | escape }}</h1>
+        <div class="field-summary">
+          {{ content | split: '<!--field-notes-->' | first }}
+        </div>
+        <nav class="field-contacts" aria-label="Contact and profiles">
+          {% if site.author.email %}<a itemprop="email" href="mailto:{{ site.author.email | escape }}">Email</a>{% endif %}
+          {% if site.author.researchgate %}<a itemprop="sameAs" href="{{ site.author.researchgate | escape }}">ResearchGate</a>{% endif %}
+          {% if site.author.github %}<a itemprop="sameAs" href="https://github.com/{{ site.author.github | escape }}">GitHub</a>{% endif %}
+        </nav>
+      </div>
+      <figure class="field-print" data-print>
+        <div class="field-negative">
+          <img itemprop="image" src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="{{ site.author.name | escape }} at sunset" width="1080" height="1440" fetchpriority="high">
+          <a hidden href="{{ '/writing/' | relative_url }}" lang="zh-Hans" data-reverse>
+            <img data-src="{{ '/images/writing/izu-atagawa/seaside-station.jpg' | relative_url }}" alt="伊豆热川站的镜子，打开写作目录" width="1200" height="1600">
+            <span>伊豆热川　/　Writing</span>
+          </a>
+        </div>
+        <figcaption>
+          <span data-place>{{ site.author.location | escape }}</span>
+          <button type="button" hidden aria-label="Turn the portrait over" aria-pressed="false" data-turn>Turn over</button>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="field-pages">
+      <aside class="field-sections" hidden>
+        <nav aria-label="On this page">
+          <p class="field-label">{{ page.title | escape }}</p>
+          <div data-sections></div>
+        </nav>
+      </aside>
+      <section class="field-text page__content" aria-label="Academic profile">
+        {% if content contains '<!--field-notes-->' %}
+          {{ content | split: '<!--field-notes-->' | last }}
+        {% endif %}
+      </section>
+    </div>
+  </article>
+</main>

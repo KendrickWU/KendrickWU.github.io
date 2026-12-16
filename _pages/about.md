@@ -1,4 +1,5 @@
 ---
+layout: field-home
 permalink: /
 title: "About Me"
 author_profile: true
@@ -17,6 +18,8 @@ redirect_from:
     <a href="/writing/">Personal Writing</a>
   </div>
 </section>
+
+<!--field-notes-->
 
 I am a Ph.D. student in the Department of Industrial Engineering and Decision Analytics at **Hong Kong University of Science and Technology (HKUST)**, supervised by [Prof. Jiheng Zhang](https://reijz.github.io/), Head of IEDA and Full Professor in IEDA and MATH. I received my Master of Engineering degree from Nanyang Technological University (NTU) in 2023 and my Bachelor of Engineering degree from Huazhong University of Science and Technology (HUST) in 2022.
 

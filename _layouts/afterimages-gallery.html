@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#171c20">
+<meta name="theme-color" content="#111c22">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="有些日子，写下来还不够。吴洪帆的互动日记。">
 <meta property="og:title" content="余映 · Afterimages">
 <meta property="og:image" content="{{ '/afterimages/kansai-winter/images/cover.webp' | absolute_url }}">
@@ -11,27 +12,65 @@
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 {% include site-icons.html %}
 <link rel="stylesheet" href="{{ '/assets/css/writing.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/field-editions.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/afterimages.css' | relative_url }}">
+<script type="module" src="{{ '/assets/js/after-pair.js' | relative_url }}"></script>
 </head>
-<body class="writing-page--index afterimages">
-{% include writing-nav.html %}
-<main class="after-shell" id="main">
-  <header class="after-head">
-    <div><p class="after-kicker" lang="en">AFTERIMAGES</p><h1>余映</h1></div>
-    <div class="after-intro"><p>有些日子，写下来还不够。</p><p>这里放我的互动日记。按下快门，翻开一本书，或在天还没黑时等一盏灯亮。</p></div>
-  </header>
-  <article class="after-feature" aria-labelledby="winter-title">
-    <a href="{{ '/afterimages/kansai-winter/' | relative_url }}" class="after-entry">
-      <img class="after-image" src="{{ '/afterimages/kansai-winter/images/cover.webp' | relative_url }}" width="1536" height="864" alt="暮色映在临海的列车车窗上，窗边有一本书和一罐咖啡" fetchpriority="high">
-      <div class="after-copy">
-        <p class="after-kicker">互动手帖 · 海边列车</p>
-        <h2 id="winter-title">窗外是冬天</h2>
-        <p>特意带了本书。后来一路都在看海。</p>
-        <span class="after-open">坐到窗边</span>
+<body class="writing-page--index field-edition afterimages">
+  <a class="edition-skip" href="#winter">直接打开手帖入口</a>
+  {% include writing-nav.html %}
+  <main class="edition-shell" id="main">
+    <section class="duet" data-duet data-lens="{{ '/afterimages/kansai-winter/crossing/lens.js' | relative_url }}" aria-labelledby="pair-title">
+      <header class="duet-title">
+        <h1>余映</h1>
+        <p>有些日子，写下来还不够。</p>
+      </header>
+      <div class="duet-pair">
+        <div class="duet-images">
+          <figure>
+            <div class="duet-frame">
+              <img src="{{ '/afterimages/kansai-winter/crossing/a2.webp' | relative_url }}" alt="从海边道口望去，雨里的列车正在经过" width="540" height="960" fetchpriority="high" data-road>
+              <canvas aria-hidden="true" hidden data-view="road"></canvas>
+            </div>
+            <figcaption>道口 <span lang="en">Trackside</span></figcaption>
+          </figure>
+          <figure>
+            <div class="duet-frame">
+              <img src="{{ '/afterimages/kansai-winter/crossing/b1.webp' | relative_url }}" alt="同一刻，从车窗里看到有人打着伞举起相机" width="540" height="960" fetchpriority="high" data-glass>
+              <canvas aria-hidden="true" hidden data-view="glass"></canvas>
+            </div>
+            <figcaption>车窗 <span lang="en">On board</span></figcaption>
+          </figure>
+        </div>
+        <div class="duet-track" hidden>
+          <button type="button" data-play>等车经过</button>
+          <input type="range" min="0" max="8300" step="1" value="3344" aria-label="同时移动两边的画面" aria-valuetext="车窗相对，3.34 秒" data-seek>
+          <button type="button" data-match>相遇</button>
+        </div>
+        <div class="duet-note"><span data-status role="status">同一班车，两边同时看。</span><span>3D 渲染与合成</span></div>
       </div>
-    </a>
-  </article>
-  <footer class="after-footer"><span>吴洪帆 · 余映</span><a href="{{ '/writing/' | relative_url }}">回到文字 · Writing</a></footer>
-</main>
+      <article class="duet-copy">
+        <h2 id="pair-title">同一秒</h2>
+        <p>一个人旅行的时候，有个镜头总是拍不到。<br>于是我让游记里的电车又开了一趟。</p>
+        <div class="duet-links"><a href="{{ '/afterimages/kansai-winter/film/' | relative_url }}">看短片　17.5 s</a><a href="#winter">翻开手帖</a></div>
+      </article>
+    </section>
+    <article class="after-feature" id="winter" aria-labelledby="winter-title">
+      <p class="after-foreword">这里放我的互动日记。按下快门，翻开一本书，或在天还没黑时等一盏灯亮。</p>
+      <a href="{{ '/afterimages/kansai-winter/' | relative_url }}" class="after-entry">
+        <picture>
+          <source media="(max-width:600px)" srcset="{{ '/afterimages/kansai-winter/images/portrait.webp' | relative_url }}">
+          <img src="{{ '/afterimages/kansai-winter/images/cover.webp' | relative_url }}" width="1536" height="864" alt="暮色映在临海的列车车窗上，窗边有一本书和一罐咖啡" loading="lazy">
+        </picture>
+        <div class="after-copy">
+          <p>互动手帖 · 海边列车</p>
+          <h2 id="winter-title">窗外是冬天</h2>
+          <p>特意带了本书。后来一路都在看海。</p>
+          <span>坐到窗边</span>
+        </div>
+      </a>
+    </article>
+    <footer class="edition-end"><span>吴洪帆 · 余映</span><a href="{{ '/writing/' | relative_url }}">回到文字 · Writing</a></footer>
+  </main>
 </body>
 </html>

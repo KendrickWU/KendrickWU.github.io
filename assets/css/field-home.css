@@ -1,0 +1,92 @@
+/* Only the academic front page; the stock theme, navigation, publication and CV URLs remain intact. */
+body.page-home {
+  --ink:#152b33; --paper:#fcfbf8; --rule:#cfd5d2; --tone:#385f62;
+  --book:"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman","Noto Serif CJK SC",serif;
+  --ui: -apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  background:var(--paper);color:var(--ink);font-family:var(--ui);
+}
+.page-home #main.field-home,.page-home .masthead{animation:none;opacity:1}
+.page-home .masthead {background:var(--paper);box-shadow:none;backdrop-filter:none}
+.page-home .greedy-nav a {font-size:max(14px,.78rem);color:#34484d}
+.page-home .greedy-nav .masthead__menu-item--lg a {font-family:var(--book);font-size:1.18rem}
+.page-home .masthead__inner-wrap,.page-home #main.field-home {box-sizing:border-box;max-width:1260px;width:calc(100% - clamp(40px,11vw,160px));padding-inline:0;margin-inline:auto}
+.page-home #main.field-home {margin-top:0;overflow:visible}
+.field-home [hidden]{display:none!important}
+.field-home :is(a,button):focus-visible,.page-home .masthead :is(a,button):focus-visible{outline:2px solid #0c6875;outline-offset:5px}
+.field-profile {display:grid;grid-template-columns:minmax(0,1.48fr) minmax(235px,.83fr);align-items:center;gap:clamp(30px,7.2vw,112px);padding-block:clamp(48px,7.6vh,96px);border-bottom:1px solid var(--rule)}
+.field-intro {min-width:0}
+.field-label,.field-home .home-intro__eyebrow {display:block;margin:0;font:500 max(12px,.72rem)/1.6 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--tone)}
+.field-intro h1{font:400 clamp(3.5rem,7.55vw,6.7rem)/1.04 var(--book);letter-spacing:-.046em;color:var(--ink);margin:.17em 0 .34em -.036em}
+.field-home .home-intro{border:0;padding:0;margin:0;background:none;display:flex;flex-direction:column;align-items:flex-start}
+.field-home .home-intro h2{order:2;text-wrap:balance;margin:0 0 1.12rem;padding:0;border:0;max-width:none;font:400 clamp(1.08rem,1.7vw,1.35rem)/1.46 var(--book);letter-spacing:-.012em;color:#2f454a}
+.field-home .home-intro__eyebrow{font-size:max(.73rem,13px);margin-bottom:.5rem;text-transform:none;letter-spacing:.018em}
+.field-home .home-intro__lead{order:3;max-width:57ch;line-height:1.73;margin:0;color:#36464b;font-size:clamp(1rem,1.25vw,1.08rem)}
+.field-home .home-intro__links{order:4}
+.field-home .home-intro__links,.field-contacts {align-items:baseline;display:flex;flex-wrap:wrap;gap:0 1.45rem;margin:1.5rem 0 .5rem}
+.field-home .home-intro__links a,.field-contacts a,.field-print button{font:500 max(14px,.81rem)/1.45 var(--ui);min-height:44px;display:inline-flex;align-items:center;letter-spacing:0;text-transform:none;background:none;border:none;border-radius:0;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:.3em;text-decoration-color:#7d9697;text-decoration-thickness:1px}
+.field-home .home-intro__links a:first-child{background:#153944;color:white;padding:.72rem 1.3rem;text-decoration:none}
+.field-home .home-intro__links a:first-child:hover{background:#305e65;color:#fff}
+.field-contacts{margin:0;gap:0 1.25rem}
+.field-contacts a,.field-print button{font-size:max(.76rem,14px);text-decoration:none;color:#4b6267}
+.field-home .home-intro__links a:hover,.field-contacts a:hover,.field-print button:hover{color:#0c6268;background:none;text-decoration:underline;text-underline-offset:.3em}
+.field-print{position:relative;width:100%;min-width:0;display:block;margin:0;place-self:center end;max-width:390px}
+.field-negative{display:block;width:100%;aspect-ratio:3/4;position:relative;overflow:hidden;background:#dae0dc;isolation:isolate}
+.field-negative img,.field-negative a{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.field-negative a{background:#73899b;color:white}
+.field-negative a span{position:absolute;inset:auto 0 0;padding:2.7rem 1rem 1.1rem;font:400 max(.8rem,14px)/1.6 var(--book);letter-spacing:.065em;color:white;background:linear-gradient(transparent,#051823cd)}
+.field-print .field-negative a:focus-visible{outline:3px solid white;outline-offset:-5px}
+.field-print figcaption {font:400 max(12px,.7rem)/1.45 var(--ui);letter-spacing:.045em;display:flex;align-items:center;justify-content:space-between;color:#4b6267;min-height:44px;gap:.7rem;margin:0}
+.field-print button{cursor:pointer;font-size:max(14px,.75rem);text-underline-offset:.2em;text-decoration:underline;text-decoration-color:#95a5a5}
+.field-pages{margin-top:clamp(38px,6vw,85px)}
+.field-pages.is-indexed{display:grid;grid-template-columns:minmax(172px,1fr) minmax(0,3.3fr);column-gap:clamp(38px,7.4vw,110px);align-items:start}
+.field-sections{position:sticky;top:6rem}
+.field-sections nav{background:none}
+.field-sections [data-sections]{display:grid;margin-top:.65rem}
+.field-sections nav a{color:#536569;text-decoration:none;font:400 max(14px,.81rem)/1.45 var(--ui);padding:.48rem 0}
+.field-sections nav a[aria-current],.field-sections nav a:hover{color:#123038;text-decoration:underline;text-underline-offset:.27em}
+.field-home .field-text{max-width:75ch;line-height:1.78;color:#2f4146;font-size:1rem;overflow:visible;overflow-wrap:anywhere}
+.field-home .field-text p{font-size:1rem}
+.field-home .field-text h2{scroll-margin-top:6rem;letter-spacing:-.025em;font:400 clamp(1.68rem,3.4vw,2.45rem)/1.18 var(--book);padding:0;margin:2.2em 0 .8em;border:0;color:var(--ink)}
+.field-home .field-text h3{color:var(--tone);font-size:1.05rem}
+.field-home .field-text li{margin-bottom:.68em}
+.field-home .field-text a{color:var(--tone)}
+.field-home .field-text table{font-size:max(.85rem,14px);border:0}
+.field-home .field-text td,.field-home .field-text th{min-width:8rem}
+.field-home .field-text table th{background:#edf2ef}
+.field-home .field-text .home-note{font-family:var(--book);padding:1.3rem 0;margin:2rem 0;border-color:var(--rule)}
+.field-home .field-text .home-note strong{font:500 max(12px,.72rem)/1.7 var(--ui);letter-spacing:.11em}
+.field-home .field-text .home-note p{font-size:1.09rem}
+@media(min-width:1370px){.field-profile{grid-template-columns:1.65fr 1fr}}
+@media(max-width:900px){
+ .page-home .masthead__inner-wrap,.page-home #main.field-home{width:calc(100% - 48px)}
+ .field-profile{gap:1.65rem;grid-template-columns:1.4fr 1fr}
+ .field-intro h1{font-size:clamp(3rem,7.5vw,4.2rem)}
+ .field-home .home-intro__links{gap:0 1rem}
+ .field-pages.is-indexed{grid-template-columns:1fr;gap:0}
+ .field-sections{display:none}
+}
+@media(max-width:660px){
+ .page-home .masthead__inner-wrap,.page-home #main.field-home{width:calc(100% - 36px)}
+ .field-profile{display:grid;grid-template-columns:1fr;gap:1.1rem;padding-block:2.25rem 1.55rem;position:relative}
+ .field-intro h1{font-size:clamp(2.75rem,12.5vw,4.25rem);padding-right:4.1rem;margin:.18em 0 .48em}
+ .field-home .home-intro h2{margin-bottom:.73rem}
+ .field-home .home-intro__eyebrow{font-size:.83rem;letter-spacing:0;margin-bottom:.38rem}
+ .field-home .home-intro__links{display:flex;margin-top:1.12rem;gap:.35rem min(4.4vw,1.05rem)}
+ .field-home .home-intro__links a:first-child{padding-inline:.9rem}
+ .field-contacts{margin-top:-.28rem}
+ .field-print{max-width:none;display:block}
+ .field-negative{aspect-ratio:1.78}
+ .field-negative img {object-position:50% 67%}
+ .field-negative [data-reverse] img{object-position:50% 44%}
+ .field-print figcaption{min-height:44px}
+ .field-profile h1{padding-right:0}
+ .field-pages{margin-top:1.6rem}
+}
+@media(max-width:376px){
+ .field-home .home-intro__links{gap:.18rem .8rem}
+ .field-home .home-intro__links a:first-child{background:none;color:var(--ink);padding:0;text-decoration:underline;text-underline-offset:.3em;text-decoration-color:#7d9697}
+ .field-home .home-intro__links a{font-size:13px}
+}
+@media (prefers-reduced-motion:no-preference){.field-negative a:not([hidden]){animation:field-turn .45s ease-out both}@keyframes field-turn{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:none}}}
+@media (prefers-reduced-motion:reduce){.page-home *,.page-home *::before,.page-home *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media print{.field-sections,.field-print button{display:none!important}.field-pages.is-indexed{display:block}.field-profile{grid-template-columns:1fr 29%;gap:1rem;padding:1rem 0}.field-home .field-text table{display:table}}

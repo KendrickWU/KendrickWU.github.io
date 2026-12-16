@@ -2,101 +2,106 @@
 <html lang="zh-CN">
 <head>
   {% include writing-head.html %}
+  <link rel="stylesheet" href="{{ '/assets/css/field-editions.css' | relative_url }}">
+  <script type="module" src="{{ '/assets/js/field-mirror.js' | relative_url }}"></script>
 </head>
-<body class="writing-page--index">
+<body class="writing-page--index field-edition">
+  <a class="edition-skip" href="#library">跳到全部文章</a>
   {% include writing-nav.html %}
-
-  <div class="writing-shell">
+  {% assign all_writing_posts = site.posts | where_exp: "p", "p.writing_type" | sort: "date" | reverse %}
+  {% assign coast = site.posts | where: 'url', '/writing/travel/izu-atagawa-summer/' | first %}
+  {% assign ferry = site.posts | where: 'url', '/writing/travel/oki-by-ferry-and-bicycle/' | first %}
+  {% assign snow = site.posts | where: 'url', '/writing/photography/hokkaido-winter-memory/' | first %}
+  <div class="edition-shell">
     <main>
-      <section class="writing-hero" aria-labelledby="writing-title">
-        <div class="writing-hero__lead">
-          <div class="writing-hero__kicker">Essays · Stories · Travel · Field Notes</div>
-          <h1 id="writing-title">Writing</h1>
-        </div>
-        <div class="writing-hero__aside">
-          <p class="writing-hero__quote">马孔多在下雨。</p>
-          <p>这里按文字的形态重新整理：随笔、故事、旅行、摄影和美食。希望我们有所共鸣。</p>
+      <section class="mirror-room" aria-labelledby="writing-title" data-mirror>
+        <header class="mirror-title">
+          <h1 id="writing-title" lang="en">Writing</h1>
+          <p>马孔多在下雨。</p>
+        </header>
+        <figure class="mirror-picture">
+          <img src="{{ '/images/writing/izu-atagawa/seaside-station.jpg' | relative_url }}" width="1200" height="1600" fetchpriority="high" alt="伊豆热川站台。镜子里有一小片海。">
+          <svg class="mirror-mask" width="0" height="0" aria-hidden="true" focusable="false">
+            <defs><clipPath id="mirror-glass" clipPathUnits="objectBoundingBox">
+              <path d="M.014 .089 C.02 .036 .041 .01 .087 .01 Q.5 0 .894 .015 C.952 .018 .977 .063 .978 .141 L.995 .898 Q.998 .985 .92 .99 L.086 .986 C.029 .982 .007 .948 .009 .875 Z"/>
+            </clipPath></defs>
+          </svg>
+          <div class="mirror-pane" aria-hidden="true"></div>
+          <button type="button" hidden class="mirror-next" aria-label="镜中换一页" aria-controls="mirror-copy"></button>
+        </figure>
+        <div class="mirror-open">
+          <div class="mirror-stops" role="group" aria-label="镜中换景" hidden>
+            <button type="button" data-scene="coast" aria-pressed="true" aria-controls="mirror-copy">热川</button>
+            {% if ferry %}<button type="button" data-scene="ferry" data-image="{{ ferry.cover | relative_url }}" aria-pressed="false" aria-controls="mirror-copy">隐岐</button>{% endif %}
+            {% if snow %}<button type="button" data-scene="snow" data-image="{{ snow.cover | relative_url }}" aria-pressed="false" aria-controls="mirror-copy">北海道</button>{% endif %}
+            <button type="button" data-scene="reel" data-image="{{ '/afterimages/kansai-winter/crossing/a2.webp' | relative_url }}" aria-pressed="false" aria-controls="mirror-copy">余映</button>
+          </div>
+          <div id="mirror-copy" aria-live="polite" aria-atomic="true">
+            <article data-entry="coast">
+              <h2><a href="{{ '/writing/travel/izu-atagawa-summer/' | relative_url }}">{% assign phrases = coast.display_title | default: "第二次来热川，我才走进这个小镇" | split: "，" %}{% for phrase in phrases %}<span>{{ phrase | escape }}{% unless forloop.last %}，{% endunless %}</span>{% endfor %}</a></h2>
+              <p>{{ coast.excerpt | strip_html | escape }}</p>
+            </article>
+            {% if ferry %}<article data-entry="ferry" hidden>
+              <h2><a href="{{ ferry.url | relative_url }}">{{ ferry.display_title | default: ferry.title | escape }}</a></h2>
+              <p>{{ ferry.excerpt | strip_html | split: "。" | first | escape }}。</p>
+            </article>{% endif %}
+            {% if snow %}<article data-entry="snow" hidden>
+              <h2><a href="{{ snow.url | relative_url }}">{{ snow.display_title | default: snow.title | escape }}</a></h2>
+              <p>{{ snow.excerpt | strip_html | escape }}</p>
+            </article>{% endif %}
+            <article data-entry="reel" hidden>
+              <h2><a href="{{ '/afterimages/' | relative_url }}">同一秒</a></h2>
+              <p>一个人旅行的时候，有个镜头总是拍不到。于是我让游记里的电车又开了一趟。</p>
+            </article>
+          </div>
+          <p class="mirror-hint" data-imprint hidden>点镜子，换一页。</p>
         </div>
       </section>
-
-      <div class="writing-intro-line">
-        <strong>Archive Index</strong>
-        <span>休对故人思故国，且将新火试新茶。诗酒趁年华。</span>
-      </div>
-
-      <section class="writing-category-grid" aria-label="Writing categories">
-        {% for category in site.data.writing_categories %}
-          {% assign category_count = 0 %}
-          {% for post in site.posts %}
-            {% if post.writing_type == category.key %}
-              {% assign category_count = category_count | plus: 1 %}
-            {% endif %}
+      <section class="edition-index" id="library" aria-labelledby="all-title">
+        <div class="edition-label">
+          <h2 id="all-title">目录</h2>
+          <span>{{ all_writing_posts.size }} 篇文字 · 一本手帖</span>
+        </div>
+        <nav class="edition-types" aria-label="分类" aria-description="这里按文字的形态重新整理：随笔、故事、旅行、摄影和美食。希望我们有所共鸣。">
+          {% for category in site.data.writing_categories %}
+            {% assign category_posts = site.posts | where: 'writing_type', category.key %}
+            <a href="{{ category.url | relative_url }}"><span>{{ category.title }}</span><small>{% if category.key == 'food' %}手帖{% else %}{{ category_posts.size }} 篇{% endif %}</small></a>
           {% endfor %}
-
-          <a class="writing-category-card" href="{{ category.url | relative_url }}" data-writing-reveal>
-            <div class="writing-category-card__top">
-              <span class="writing-category-card__index">0{{ forloop.index }}</span>
-              <span class="writing-category-card__icon">
-                {% include writing-category-icon.html icon=category.icon %}
-              </span>
-            </div>
-            <div class="writing-category-card__head">
-              <span class="writing-category-card__en">{{ category.en | default: category.key }}</span>
-              <span class="writing-category-card__title">{{ category.title }}</span>
-            </div>
-            <span class="writing-category-card__description">{{ category.description }}</span>
-            <div class="writing-category-card__bottom">
-              <span class="writing-category-card__count">{{ category_count }} 篇</span>
-              <span class="writing-category-card__arrow" aria-hidden="true">→</span>
-            </div>
-          </a>
-        {% endfor %}
+        </nav>
+        <div class="edition-list">
+          {% for post in all_writing_posts %}
+            {% assign post_cat = site.data.writing_categories | where: 'key', post.writing_type | first %}
+            <article>
+              <a class="edition-row" href="{{ post.url | relative_url }}">
+                {% if post.writing_type == 'story' %}
+                  <span class="edition-plate" aria-hidden="true">{{ post.writing_order | prepend: '0' | slice: -2, 2 }}</span>
+                {% elsif post.cover %}
+                  <img src="{{ post.cover | relative_url }}" loading="lazy" decoding="async" alt="" width="108" height="74">
+                {% else %}
+                  <span class="edition-plate" aria-hidden="true">{{ post.date | date: "%m" }}</span>
+                {% endif %}
+                <div class="edition-row-type">{{ post.writing_type_label | default: post_cat.title }}</div>
+                <h3>{{ post.display_title | default: post.title | escape }}</h3>
+                {% if post.location %}<span class="edition-place" lang="en">{{ post.location | escape }}</span>{% endif %}
+                <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+              </a>
+            </article>
+          {% endfor %}
+          <article>
+            <a class="edition-row" href="{{ '/writing/food/guide/' | relative_url }}">
+              <img src="{{ '/writing/food/guide/cover.webp' | relative_url }}" alt="手帖封面，非店铺实拍" width="108" height="74" loading="lazy">
+              <div class="edition-row-type">美食</div>
+              <h3>食过两城</h3>
+              <span class="edition-place" lang="en">Shenzhen / Hong Kong</span>
+              <span class="edition-date">手帖</span>
+            </a>
+          </article>
+        </div>
       </section>
-
-      {% assign all_writing_posts = site.posts | where_exp: "p", "p.writing_type" | sort: "date" | reverse %}
-      {% if all_writing_posts.size > 0 %}
-        <section class="writing-latest" aria-label="近期更新">
-          <div class="writing-feed__header">
-            <div class="writing-section-label">Latest Dispatches · 近期更新</div>
-            <div class="writing-feed__count">共 {{ all_writing_posts.size }} 篇文字</div>
-          </div>
-
-          <div class="writing-latest__grid">
-            {% for post in all_writing_posts limit: 3 %}
-              {% assign post_cat = site.data.writing_categories | where: "key", post.writing_type | first %}
-              <article class="writing-card {% if forloop.first %}writing-card--lead{% else %}writing-card--journal{% endif %}" data-writing-reveal>
-                <a class="writing-card__cover" href="{{ post.url | relative_url }}" aria-label="阅读：{{ post.display_title | default: post.title }}">
-                  {% if post.cover %}
-                    <img src="{{ post.cover | relative_url }}" alt="" loading="lazy" decoding="async">
-                  {% else %}
-                    <span class="writing-card__fallback">
-                      <em>{{ post_cat.en | default: post.writing_type }}</em>
-                      <span>{{ post.date | date: "%Y.%m" }}</span>
-                    </span>
-                  {% endif %}
-                </a>
-                <div class="writing-card__body">
-                  <div class="writing-card__eyebrow">
-                    <span>{{ post.writing_type_label | default: post_cat.title }}</span>
-                    <span>{{ post.date | date: "%Y.%m.%d" }}</span>
-                  </div>
-                  <h2><a href="{{ post.url | relative_url }}">{{ post.display_title | default: post.title }}</a></h2>
-                  {% if post.excerpt %}<p class="writing-card__excerpt">{{ post.excerpt | strip_html }}</p>{% endif %}
-                  <div class="writing-card__footer">
-                    <div class="writing-card__meta">{{ post.location | default: "Hong Kong" }}</div>
-                    <a class="writing-card__link" href="{{ post.url | relative_url }}">Read</a>
-                  </div>
-                </div>
-              </article>
-            {% endfor %}
-          </div>
-        </section>
-      {% endif %}
     </main>
-
-    <footer class="writing-footer">
-      <span>Wu Hongfan · Writing</span>
-      <span>Not all field notes need to hurry.</span>
+    <footer class="edition-end">
+      <p>休对故人思故国，且将新火试新茶。诗酒趁年华。</p>
+      <a href="{{ '/afterimages/' | relative_url }}">余映　Afterimages</a>
     </footer>
   </div>
 </body>
