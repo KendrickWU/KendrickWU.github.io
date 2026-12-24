@@ -16,7 +16,7 @@ async function readPublished(){
   const response=await fetch('./published-entries.json',{cache:'no-cache'});
   if(!response.ok)return;
   const data=await response.json();
-  if(data.version!==1||!Array.isArray(data.entries)||!data.entries.length)return;
+  if((data.version!==1&&data.schema!=='kansai-travel-public-v1')||!Array.isArray(data.entries)||!data.entries.length)return;
   const groups=new Map();
   for(const entry of data.entries){
    if(!entry||!/^\d{4}-\d{2}-\d{2}$/.test(entry.date))continue;
