@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  {% include writing-head.html %}
+  <meta name="theme-color" content="#f1eee6">
+  <link rel="stylesheet" href="{{ '/writing/travel/kansai-2027/field.css' | relative_url }}">
+  <script defer src="{{ '/writing/travel/kansai-2027/field.js' | relative_url }}"></script>
+</head>
+<body class="kansai-page">
+  <a href="#routes" class="skip-link">跳至攻略</a>
+  <header class="field-top">
+    <a class="wordmark" href="{{ '/writing/travel/' | relative_url }}">WRITING <span>/</span> TRAVEL</a>
+    <nav aria-label="手帖目录"><a href="#routes">路线</a><a href="#events">活动</a><a href="#living">生活</a><a href="#journal">日记</a></nav>
+  </header>
+  <main>{{ content }}</main>
+  <footer class="field-end"><a href="{{ '/writing/travel/' | relative_url }}">旅行 · Travel</a><p>関西生活手帖 / Kansai field notes</p><a href="{{ '/afterimages/kansai-winter/' | relative_url }}">窗外是冬天</a></footer>
+</body>
+</html>
